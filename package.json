@@ -1,12 +1,17 @@
 {
   "name": "@seneca/vorpal",
-  "version": "2.1.1",
+  "version": "2.2.0",
   "description": "Node's first framework for building immersive CLI apps.",
   "main": "./dist/vorpal.js",
   "scripts": {
     "test": "gulp build; mocha;",
     "prepublish": "in-publish && gulp build || not-in-publish",
-    "reset": "rm -rf node_modules yarn.lock package-lock.json && yarn install && yarn test"
+    "reset": "npm run clean && npm i && npm test",
+    "clean": "rm -rf node_modules package-lock.json yarn.lock",
+    "repo-tag": "REPO_VERSION=`node -e \"console.log(require('./package').version)\"` && echo TAG: v$REPO_VERSION && git commit -a -m v$REPO_VERSION && git push && git tag v$REPO_VERSION && git push --tags;",
+    "repo-publish": "npm run clean && npm i --registry=http://registry.npmjs.org && npm run repo-publish-quick",
+    "repo-publish-quick": "npm test && npm run repo-tag && npm publish --access public --registry=https://registry.npmjs.org"
+
   },
   "repository": {
     "type": "git",
